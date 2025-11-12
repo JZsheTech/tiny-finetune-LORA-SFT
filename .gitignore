@@ -1,0 +1,8 @@
+*
+!*/
+!*.py
+!*.ipynb
+!*.md
+!*.txt
+!*.gitkeep
+!.gitignore

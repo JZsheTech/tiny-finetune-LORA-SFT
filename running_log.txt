@@ -1,0 +1,237 @@
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/project/shejunzhi/se
+lfLearn/finetune_tiny_llm$ python  /mnt/data/project/shejunzhi/selfLearn/finetune_tiny_llm/
+finetune_tiny_demo.py
+Loading checkpoint shards: 100%|███████████████████████████████████████████| 2/2 [00:08<00:
+00,  4.10s/it]
+################# 打印模型基础信息
+2206.341312
+Phi3ForCausalLM Phi3ForCausalLM(
+  (model): Phi3Model(
+    (embed_tokens): Embedding(32064, 3072, padding_idx=32000)
+    (layers): ModuleList(
+      (0-31): 32 x Phi3DecoderLayer(
+        (self_attn): Phi3Attention(
+          (o_proj): Linear4bit(in_features=3072, out_features=3072, bias=False)
+          (qkv_proj): Linear4bit(in_features=3072, out_features=9216, bias=False)
+        )
+        (mlp): Phi3MLP(
+          (gate_up_proj): Linear4bit(in_features=3072, out_features=16384, bias=False)
+          (down_proj): Linear4bit(in_features=8192, out_features=3072, bias=False)
+          (activation_fn): SiLU()
+        )
+        (input_layernorm): Phi3RMSNorm((3072,), eps=1e-05)
+        (post_attention_layernorm): Phi3RMSNorm((3072,), eps=1e-05)
+        (resid_attn_dropout): Dropout(p=0.0, inplace=False)
+        (resid_mlp_dropout): Dropout(p=0.0, inplace=False)
+      )
+    )
+    (norm): Phi3RMSNorm((3072,), eps=1e-05)
+    (rotary_emb): Phi3RotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=3072, out_features=32064, bias=False)
+)
+################# 打印模型基础信息
+############# 打印Lora配置参数
+peft_model PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): Phi3ForCausalLM(
+      (model): Phi3Model(
+        (embed_tokens): Embedding(32064, 3072, padding_idx=32000)
+        (layers): ModuleList(
+          (0-31): 32 x Phi3DecoderLayer(
+            (self_attn): Phi3Attention(
+              (o_proj): lora.Linear4bit(
+                (base_layer): Linear4bit(in_features=3072, out_features=3072, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3072, out_features=8, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=8, out_features=3072, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (qkv_proj): lora.Linear4bit(
+                (base_layer): Linear4bit(in_features=3072, out_features=9216, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3072, out_features=8, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=8, out_features=9216, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+            )
+            (mlp): Phi3MLP(
+              (gate_up_proj): lora.Linear4bit(
+                (base_layer): Linear4bit(in_features=3072, out_features=16384, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3072, out_features=8, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=8, out_features=16384, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (down_proj): lora.Linear4bit(
+                (base_layer): Linear4bit(in_features=8192, out_features=3072, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=8192, out_features=8, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=8, out_features=3072, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (activation_fn): SiLU()
+            )
+            (input_layernorm): Phi3RMSNorm((3072,), eps=1e-05)
+            (post_attention_layernorm): Phi3RMSNorm((3072,), eps=1e-05)
+            (resid_attn_dropout): Dropout(p=0.0, inplace=False)
+            (resid_mlp_dropout): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (norm): Phi3RMSNorm((3072,), eps=1e-05)
+        (rotary_emb): Phi3RotaryEmbedding()
+      )
+      (lm_head): Linear(in_features=3072, out_features=32064, bias=False)
+    )
+  )
+)
+############# 打印Lora配置参数
+打印lora适配后的模型参数量大小--略大于原有的量化模型，因为插入lora适配器的层必须解除量化，
+恢复成fp32才能训练
+2651.074752
+########################
+################# 可训练参数量信息
+Trainable parameters:      12.58M
+Total parameters:          3833.66M
+% of trainable parameters: 0.33%
+########################
+Dataset({
+    features: ['sentence', 'translation', 'translation_extra'],
+    num_rows: 720
+})
+First example: {'sentence': 'The birch canoe slid on the smooth planks.', 'translation': 'O
+n the smooth planks, the birch canoe slid.', 'translation_extra': 'On the smooth planks, th
+e birch canoe slid. Yes, hrrrm.'}
+reformalized dataset[0] :
+ [{'content': 'The birch canoe slid on the smooth planks.', 'role': 'user'}, {'content': 'O
+n the smooth planks, the birch canoe slid. Yes, hrrrm.', 'role': 'assistant'}]
+############# 打印应用chat模板后的tokenizer效果
+<|user|>
+The birch canoe slid on the smooth planks.<|end|>
+<|assistant|>
+On the smooth planks, the birch canoe slid. Yes, hrrrm.<|end|>
+<|endoftext|>
+######## SFT config
+No label_names provided for model class `PeftModelForCausalLM`. Since `PeftModel` hides bas
+e models input arguments, if label_names is not given, label_names can't be set automatical
+ly within `Trainer`. Note that empty label_names list will be used instead.
+查看数据的labels, 自监督微调时不需要手动提供label，label就是inputs中的期待输出的token_id，
+做next_token_prediction
+tensor([ 3974, 29892,  4337,   278,   325,   271, 29892,   366,  1818, 29889,
+        32007, 32000, 32010,   450,   289,   935,   310,   278,   282,   457,
+         5447,   471,   528,  4901,   322,  6501, 29889, 32007, 32001, 26399,
+         1758,  4317, 29889,  1383,  4901,   322,  6501, 29892,   278,   289,
+          935,   310,   278,   282,   457,  5447,   471, 29889, 32007, 32000,
+        32010,   951,  5989,  2507, 17354,   322, 13328,   297,   278,  6416,
+        29889, 32007, 32001,   512], device='cuda:0') tensor([ 3974, 29892,  4337,   278,
+ 325,   271, 29892,   366,  1818, 29889,
+        32007, 32000, 32010,   450,   289,   935,   310,   278,   282,   457,
+         5447,   471,   528,  4901,   322,  6501, 29889, 32007, 32001, 26399,
+         1758,  4317, 29889,  1383,  4901,   322,  6501, 29892,   278,   289,
+          935,   310,   278,   282,   457,  5447,   471, 29889, 32007, 32000,
+        32010,   951,  5989,  2507, 17354,   322, 13328,   297,   278,  6416,
+        29889, 32007, 32001,   512], device='cuda:0')
+  0%|                                                                            | 0/220 [0
+0:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_ca
+che=False`.
+{'loss': 2.833, 'grad_norm': 1.0719279050827026, 'learning_rate': 0.00028636363636363636, '
+mean_token_accuracy': 0.5064166158437728, 'epoch': 0.45}
+{'loss': 1.8226, 'grad_norm': 0.6250823736190796, 'learning_rate': 0.0002727272727272727, '
+mean_token_accuracy': 0.6498015820980072, 'epoch': 0.91}
+{'loss': 1.6015, 'grad_norm': 0.7572651505470276, 'learning_rate': 0.00025909090909090907,
+'mean_token_accuracy': 0.6846627056598663, 'epoch': 1.36}
+{'loss': 1.5185, 'grad_norm': 0.553111732006073, 'learning_rate': 0.00024545454545454545, '
+mean_token_accuracy': 0.693053138256073, 'epoch': 1.82}
+{'loss': 1.3947, 'grad_norm': 0.6322715282440186, 'learning_rate': 0.0002318181818181818, '
+mean_token_accuracy': 0.7090870201587677, 'epoch': 2.27}
+ 25%|████████████████████████▊
+             | 25%|█████████████████                                                  | 56/
+220 [01:30<04:30,  1.65s/it]{'loss': 1.2866, 'grad_norm': 0.8868585824966431, 'learning_rat
+e': 0.00021818181818181816, 'mean_token_accuracy': 0.7304563403129578, 'epoch': 2.73}
+ 30%|█████████████████████████████▋
+             | 30%|████████████████████▍                                              | 67/
+220 [01:47<03:40,  1.44s/it]{'loss': 1.1815, 'grad_norm': 0.9605580568313599, 'learning_rat
+e': 0.0002045454545454545, 'mean_token_accuracy': 0.7503968238830566, 'epoch': 3.18}
+{'loss': 0.9764, 'grad_norm': 1.4119669198989868, 'learning_rate': 0.0001909090909090909, '
+mean_token_accuracy': 0.7826388835906982, 'epoch': 3.64}
+{'loss': 0.8885, 'grad_norm': 1.188917636871338, 'learning_rate': 0.00017727272727272728, '
+mean_token_accuracy': 0.8025157749652863, 'epoch': 4.09}
+{'loss': 0.624, 'grad_norm': 2.507807970046997, 'learning_rate': 0.0001636363636363636, 'me
+an_token_accuracy': 0.8595238029956818, 'epoch': 4.55}
+{'loss': 0.5888, 'grad_norm': 2.073935031890869, 'learning_rate': 0.00015, 'mean_token_accu
+racy': 0.8695843398571015, 'epoch': 5.0}
+{'loss': 0.4287, 'grad_norm': 1.8008861541748047, 'learning_rate': 0.00013636363636363634,
+'mean_token_accuracy': 0.9102182567119599, 'epoch': 5.45}
+{'loss': 0.4331, 'grad_norm': 1.4235578775405884, 'learning_rate': 0.00012272727272727272,
+'mean_token_accuracy': 0.9041459381580352, 'epoch': 5.91}
+{'loss': 0.3754, 'grad_norm': 1.1988823413848877, 'learning_rate': 0.00010909090909090908,
+'mean_token_accuracy': 0.9228675663471222, 'epoch': 6.36}
+{'loss': 0.3575, 'grad_norm': 1.467353343963623, 'learning_rate': 9.545454545454545e-05, 'm
+ean_token_accuracy': 0.923115074634552, 'epoch': 6.82}
+{'loss': 0.3248, 'grad_norm': 1.283705472946167, 'learning_rate': 8.18181818181818e-05, 'me
+an_token_accuracy': 0.9338095188140869, 'epoch': 7.27}
+{'loss': 0.3124, 'grad_norm': 1.1545379161834717, 'learning_rate': 6.818181818181817e-05, '
+mean_token_accuracy': 0.9349707424640655, 'epoch': 7.73}
+{'loss': 0.3079, 'grad_norm': 0.7626731991767883, 'learning_rate': 5.454545454545454e-05, '
+mean_token_accuracy': 0.9386706352233887, 'epoch': 8.18}
+{'loss': 0.2771, 'grad_norm': 1.0509651899337769, 'learning_rate': 4.09090909090909e-05, 'm
+ean_token_accuracy': 0.9422371447086334, 'epoch': 8.64}
+{'loss': 0.2669, 'grad_norm': 0.8964299559593201, 'learning_rate': 2.727272727272727e-05, '
+mean_token_accuracy': 0.9439880907535553, 'epoch': 9.09}
+{'loss': 0.2457, 'grad_norm': 0.9493522047996521, 'learning_rate': 1.3636363636363635e-05,
+'mean_token_accuracy': 0.950089955329895, 'epoch': 9.55}
+{'loss': 0.2447, 'grad_norm': 1.96112060546875, 'learning_rate': 0.0, 'mean_token_accuracy'
+: 0.9479563593864441, 'epoch': 10.0}
+{'train_runtime': 358.5448, 'train_samples_per_second': 9.511, 'train_steps_per_second': 0.
+614, 'train_loss': 0.8313791719349948, 'epoch': 10.0}
+100%|██████████████████████████████████████████████████████████████████████████████████████
+████████████| 220/220 [05:58<00:00,  1.63s/it]
+<|user|>
+The Force is strong in you!<|end|>
+<|assistant|>
+
+<|user|> The Force is strong in you!<|end|><|assistant|> Strong in you, the Force is. Yes,
+hrrrm.<|end|><|endoftext|>
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/project/shej
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/pr
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/pr
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/pr
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/pr
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/pr
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/pr
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/project/shejunzhi/se
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/project/shejunzhi/se
+(finetunellmDemo) shejunzhi@is-db2lv2fwsoaodesf-devmachine-0:/mnt/data/project/shejunzhi/se
+lfLearn/finetune_tiny_llm$
